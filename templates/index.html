@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Health & Lifestyle Disease Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f7;
+            text-align: center;
+            padding: 30px;
+        }
+        h2 {
+            color: #333;
+        }
+        form {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            display: inline-block;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+        }
+        input, select {
+            width: 220px;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h2>Health & Lifestyle Disease Prediction</h2>
+    <form method="POST" action="/predict">
+        Age: <input type="number" name="age" step="any" required><br>
+        Gender:
+        <select name="gender" required>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select><br>
+        BMI: <input type="number" name="bmi" step="any" required><br>
+        Daily Steps: <input type="number" name="daily_steps" step="any" required><br>
+        Sleep Hours: <input type="number" name="sleep_hours" step="any" required><br>
+        Water Intake (L): <input type="number" name="water_intake_l" step="any" required><br>
+        Calories Consumed: <input type="number" name="calories_consumed" step="any" required><br>
+        Smoker (0-No, 1-Yes): <input type="number" name="smoker" min="0" max="1" required><br>
+        Alcohol (0-No, 1-Yes): <input type="number" name="alcohol" min="0" max="1" required><br>
+        Resting Heart Rate: <input type="number" name="resting_hr" step="any" required><br>
+        Systolic BP: <input type="number" name="systolic_bp" step="any" required><br>
+        Diastolic BP: <input type="number" name="diastolic_bp" step="any" required><br>
+        Cholesterol: <input type="number" name="cholesterol" step="any" required><br>
+        Family History (0-No,1-Yes): <input type="number" name="family_history" min="0" max="1" required><br>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <strong>{{ result }}</strong>
+    </div>
+    {% endif %}
+</body>
+</html>
